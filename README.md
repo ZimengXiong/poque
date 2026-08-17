@@ -4,11 +4,9 @@ Frontend-agnostic single-room Texas Hold'em server.
 
 Public endpoints:
 
-- `https://poque.v3c.dev/api`
-- `https://poque.v3c.dev/admin`
-- `https://poque.v3c.dev/mvpclient.sh`
-- `https://poque.v3c.dev/poque.sh`
-- `https://client.v3c.dev`
+- `https://api.poque.live`
+- `https://poque.live`
+- `https://docs.poque.live`
 
 ## Web client
 
@@ -18,10 +16,10 @@ The React/Vite browser client lives in `client-web/`. It includes:
 - `server.cjs`: small Node server that serves the built client, proxies `/api/*` to `poque.v3c.dev`, and keeps browser session mappings under `data/sessions.json`.
 - `compose.yaml`: service definition for the live `poque-client` container.
 
-The live route is configured outside this repo in the v3c Caddy config:
+The live route is configured outside this repo in the shared Caddy config:
 
 ```text
-client.v3c.dev -> poque-client:3000
+poque.live -> poque-client:3000
 ```
 
 ## API
@@ -59,6 +57,11 @@ Run locally:
 ```sh
 PORT=8765 python3 main.py
 ```
+
+The API, client, and docs retain separate Compose project names through
+`compose.yaml`, `client-web/compose.yaml`, and `docs/compose.yaml`. The browser
+client's `data/sessions.json` is runtime state and must be backed up and moved
+in a later stateful phase; it is deliberately excluded from Git.
 
 Build the C evaluator locally:
 
