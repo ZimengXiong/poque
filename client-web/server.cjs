@@ -4,7 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT || 3000);
-const POQUE_API = process.env.POQUE_API || 'https://poque.v3c.dev';
+const POQUE_API = process.env.POQUE_API || 'https://api.poque.live';
 const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'data', 'sessions.json');
 const DIST_DIR = path.join(__dirname, 'dist');
 

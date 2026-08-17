@@ -1,0 +1,31 @@
+name: poque
+
+services:
+  poque:
+    image: poque:local
+    build: .
+    container_name: poque
+    working_dir: /app
+    command: python main.py
+    restart: unless-stopped
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8765
+    ports:
+      - "8788:8765"
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api', timeout=3)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+networks:
+  proxy:
+    external: true

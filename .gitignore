@@ -1,6 +1,10 @@
+.env
 __pycache__/
-.antigravitycli/
 *.pyc
 client-web/node_modules/
 client-web/dist/
-client-web/data/
+client-web/data/sessions.json
+docs/node_modules/
+docs/docs/.vitepress/dist/
+*.log
+

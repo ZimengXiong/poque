@@ -20,6 +20,11 @@ def ts() -> float:
 
 
 def card_text(card: int) -> str:
+    rank = RANKS[card % 13]
+    return ("10" if rank == "T" else rank) + SUITS[card // 13]
+
+
+def evaluator_card_text(card: int) -> str:
     return RANKS[card % 13] + SUITS[card // 13]
 
 
@@ -33,7 +38,7 @@ def hand_rank(cards: list[int]) -> tuple[int, str]:
     if not EVALUATOR.exists():
         raise RuntimeError("missing C hand evaluator binary")
     result = subprocess.run(
-        [str(EVALUATOR), *[card_text(card) for card in cards]],
+        [str(EVALUATOR), *[evaluator_card_text(card) for card in cards]],
         check=True,
         capture_output=True,
         text=True,

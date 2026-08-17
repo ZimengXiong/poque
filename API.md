@@ -7,7 +7,7 @@
 - `main.py`: HTTP boundary. Serves JSON API endpoints, `/admin`, `/poque.sh`, `/mvpclient.sh`, and this Markdown document.
 - `game.py`: Authoritative room/game engine. Tracks seats, connections, keepalives, turn order, legal actions, street advancement, showdown, and side-pot payout.
 - `evaluator.c` / `evaluator`: C hand evaluator invoked by the server at showdown. Python does not rank hands itself.
-- Caddy: routes `https://poque.v3c.dev` to the `poque` container.
+- Caddy: routes `https://api.poque.live` to the `poque` container.
 
 ## Authority Model
 
@@ -155,11 +155,11 @@ Ends the current hand and returns to lobby.
 ## Clients
 
 ```sh
-curl -fsSL https://poque.v3c.dev/mvpclient.sh | bash -s Alice
+curl -fsSL https://api.poque.live/mvpclient.sh | bash -s Alice
 ```
 
 Admin UI:
 
 ```text
-https://poque.v3c.dev/admin
+https://api.poque.live/admin
 ```
